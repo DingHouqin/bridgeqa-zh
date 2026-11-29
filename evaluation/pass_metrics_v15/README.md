@@ -2,7 +2,7 @@
 
 本目录实现同题重复采样的 pass@1、pass@5、pass^5，分别判断最终答案、逻辑证明和输出合同。程序负责采样账本、来源核验及精确聚合；自然语言证明先经独立审查，再由 Root 验收。不能判清的内容保留 `needs_review`，不能把格式通过、结构通过或未决当成功。实现为[评分器](scorer.py)、[首次采样准备](prepare_trial.py)、[首次采样执行](run_initial.py)和[测试](test_scorer.py)。
 
-完整逐跳／捷径结论和本轮真实验证见[日期化报告](../../QA_Generator/validation/2026-10-27_逐跳捷径审查与pass指标评分器.md)。本版适配[当前 v14 合成开发题库](../../data/obstacle_hops_v14/README.md)，不是所有历史版本的通用自动语义裁判。
+完整逐跳／捷径结论和本轮真实验证见[日期化报告](../../QA_Generator/validation/2026-10-27_逐跳捷径审查与pass指标评分器.md)。本版适配[当前 v14 合成开发题库（已清理）](../../workspace/unified-dataset-20261124/README.md)，不是所有历史版本的通用自动语义裁判。
 
 ## 三种指标
 
@@ -34,7 +34,7 @@ pass@k 的组合式见 [HumanEval 论文 §2、附录A](https://arxiv.org/pdf/21
 
 ## 评分前的两个资格门
 
-1. **题材资格**：[204项逐输入资格](../../workspace/hop-audit-v15/input-qualification-root-r1.json)绑定公开输入和 gold 哈希。两道原题因实际材料的类型／竞争链问题保留复核；另外202项仅在报告声明的局部语义范围内合格，未获全局抗捷径保证。
+1. **题材资格**：[204项逐输入资格（已清理）](../../workspace/unified-dataset-20261124/README.md)绑定公开输入和 gold 哈希。两道原题因实际材料的类型／竞争链问题保留复核；另外202项仅在报告声明的局部语义范围内合格，未获全局抗捷径保证。
 2. **采样资格**：相同请求 JSON 还不足以证明完整有效提示相同；运行时可能注入额外上下文。评分器需要独立审查并由 Root 批准的采样资格侧表。未提供侧表，或已验收侧表的决定为 `needs_review`／`fixed_cohort_only` 时，正式点估计关闭，描述统计独立保留。若提交的侧表自身仍是pending、未获Root批准、哈希不符或不符合合同，程序直接拒绝生成报告。只有已验收的 `protocol_qualified_under_iid_assumption` 可以开放正式点估计；这仍依赖声明的 provider 稳定性与独立采样假设，不能声称数学上证明了远端随机流独立。
 
 侧表、语义裁决均是可信的本地审查输入。哈希可以发现陈旧、混用或文件改变，不能证明审查者的语义判断必然正确，也不是远端模型签名。
@@ -51,9 +51,9 @@ workspace/harness-prototype/runtime/.venv/Scripts/python.exe evaluation/pass_met
   --output workspace/hop-audit-v15/initial-trials/four_structures_r2-deepseek-flash/metrics-reproduced-r1.json
 ```
 
-另一个模型把四个参数中的目录名统一换为 `four_structures_r2-gpt-6-luna`。原始40份首次回答、原始账本及预注册计划不改；[DeepSeek 运行目录](../../workspace/hop-audit-v15/initial-trials/four_structures_r2-deepseek-flash/)和[Luna 运行目录](../../workspace/hop-audit-v15/initial-trials/four_structures_r2-gpt-6-luna/)保留证据与裁决。四题是事先选定的集成用例，不能外推为全库准确率或独立测试集成绩。
+另一个模型把四个参数中的目录名统一换为 `four_structures_r2-gpt-6-luna`。原始40份首次回答、原始账本及预注册计划不改；[DeepSeek 运行目录（已清理）](../../workspace/unified-dataset-20261124/README.md)和[Luna 运行目录（已清理）](../../workspace/unified-dataset-20261124/README.md)保留证据与裁决。四题是事先选定的集成用例，不能外推为全库准确率或独立测试集成绩。
 
-本轮[DeepSeek正式报告](../../workspace/hop-audit-v15/initial-trials/four_structures_r2-deepseek-flash/metrics-r1.json)按已观察到的worker上下文差异保持正式点为空，结果见其中 `descriptive_cohort`。这正是门禁预期行为。[Luna正式报告](../../workspace/hop-audit-v15/initial-trials/four_structures_r2-gpt-6-luna/metrics-r1.json)经[限定采样资格](../../workspace/hop-audit-v15/initial-trials/four_structures_r2-gpt-6-luna/sampling-qualification-root-r1.json)放行：答案三指标为0.75／1／0.5，证明为0.6／1／0.25，合同为0.45／0.75／0.25，顺序均为@1／@5／^5。它们只在明确的本地入口、环境／CLI／provider稳定及条件iid假设下适用。
+本轮[DeepSeek正式报告（已清理）](../../workspace/unified-dataset-20261124/README.md)按已观察到的worker上下文差异保持正式点为空，结果见其中 `descriptive_cohort`。这正是门禁预期行为。[Luna正式报告（已清理）](../../workspace/unified-dataset-20261124/README.md)经[限定采样资格（已清理）](../../workspace/unified-dataset-20261124/README.md)放行：答案三指标为0.75／1／0.5，证明为0.6／1／0.25，合同为0.45／0.75／0.25，顺序均为@1／@5／^5。它们只在明确的本地入口、环境／CLI／provider稳定及条件iid假设下适用。
 
 采样资格侧表的可运行完整例子就是上述文件。必填版本 `bridgeqa-sampling-qualification-v15`、`status=accepted`、三选一的 `decision`、`configuration_sha256`、实际 `plan`／`records` 的path+sha256引用、非空结构化审计 `evidence` 引用、两个注册 `reviewers`、Root的 `approved_by`、`independent_review=true`、非空 `rationale`、`independence_scope=conditional_iid_assumption_not_proven` 和 `provider_independence_proven=false`。资格声明须有实际独立审查，不能复制例子替其他批次放行。
 

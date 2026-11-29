@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>BridgeQA · 题目与证据图谱</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23145949'/%3E%3Cpath d='M7 22V12Q16 2 25 12V22M7 16H25M16 7V22' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./latest.css">
-  <link rel="stylesheet" href="./catalog.css">
-  <script src="./vendor/markdown-it.min.js"></script>
-  <script type="module" src="./app.js"></script>
+  <meta name="description" content="从红楼梦给定材料出发，浏览完整问题、关联出法、参考依据和历史作答。">
+  <meta name="color-scheme" content="light dark">
+  <title>BridgeQA · 红楼梦多步问答</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="supporting.css">
+  <link rel="stylesheet" href="models.css">
+  <link rel="stylesheet" href="compare.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">跳到主要内容</a>
-  <div id="app"><main id="main" class="boot" aria-live="polite">正在读取已登记的 benchmark…</main></div>
-  <noscript>请启用 JavaScript，以浏览题目、标签和证据图。</noscript>
+  <a class="bq-skip" href="#bq-page">跳到页面内容</a>
+  <div id="bridgeqa-review">
+    <div class="bq-product">
+      <header class="bq-header">
+        <a class="bq-brand" href="#/" aria-label="BridgeQA 首页"><span class="bq-seal">桥</span><span><strong>BridgeQA</strong><small>《红楼梦》多步问答</small></span></a>
+        <nav class="bq-nav" aria-label="网站导航"><a href="#/" data-nav="home">项目概览</a><a href="#/library" data-nav="library">题库</a><a href="#/models" data-nav="models">模型实测</a><a href="#/methods" data-nav="methods">方法与评分</a><a href="data/downloads/bridgeqa-hongloumeng.zip" download="bridgeqa-hongloumeng.zip" title="下载完整题库 ZIP，含题面、参考答案、历史作答及格式说明">下载题库</a></nav>
+      </header>
+      <main id="bq-page" tabindex="-1" aria-busy="true"><p class="bq-loading" role="status">正在加载题库…</p></main>
+      <noscript><p class="bq-loading">此网页需要启用 JavaScript。也可直接<a href="data/downloads/bridgeqa-hongloumeng.zip" download>下载完整题库</a>。</p></noscript>
+    </div>
+  </div>
 </body>
 </html>

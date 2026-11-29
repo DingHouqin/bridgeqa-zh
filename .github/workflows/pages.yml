@@ -1,28 +1,28 @@
-# [Publishing contract](../../explorer/specs/06_静态发布与文档.md)
-name: Publish documentation and explorer
+# [Publishing instructions](../../explorer/deployment.md)
+name: Publish BridgeQA explorer
+
 on:
   push:
     branches: [main]
     paths:
       - 'explorer/**'
-      - 'data/**'
-      - '!data/human-review/**'
-      - 'docs/**'
+      - 'data/hongloumeng/**'
+      - 'QA_Generator/README.md'
+      - 'QA_Generator/architecture.md'
       - 'evaluation/**'
-      - 'model-testing/**'
-      - 'src/**'
-      - 'QA_Generator/**'
-      - 'README.md'
-      - 'AGENTS.md'
+      - 'src/hongloumeng.py'
       - '.github/workflows/pages.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,17 +31,25 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Validate dataset loading and static exporter
-        run: python -m unittest discover -s explorer/tests -p '*_test.py'
-      - name: Validate complete catalog rendering
-        run: node explorer/tests/catalog-render.test.mjs
-      - name: Export site
-        run: python explorer/export_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dataset validation dependency
+        run: python -m pip install jsonschema==4.25.0
+      - name: Validate the unique dataset
+        run: python -B src/hongloumeng.py
+      - name: Test data exports and archives
+        run: python -B -m unittest discover -s explorer/tests -p 'test_*.py'
+      - name: Test explorer interactions
+        run: node --test explorer/tests/library.test.mjs explorer/tests/detail.test.mjs explorer/tests/compare.test.mjs explorer/tests/models.test.mjs explorer/tests/downloads.test.mjs
+      - name: Build the current explorer
+        run: python -B explorer/build.py
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: workspace/pages
+          path: explorer/dist
+
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
