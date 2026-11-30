@@ -16,6 +16,7 @@ const CONDITION_NAMES = {
   missing_actual_hearer_identity_diagnostic: '缺少实际听者身份',
   same_multiset_actual_hearer_evidence_at_back: '相同材料 · 实际听者依据在后',
   parent_chain_wording_merge: '合并亲属关系问法',
+  endpoint_only: '只问最终目标',
 };
 
 const hasContent = value => value != null && (Array.isArray(value) ? value.length > 0 : typeof value === 'object' ? Object.keys(value).length > 0 : String(value).length > 0);
@@ -216,6 +217,7 @@ export async function renderDetail(container, context) {
     let html = models.length > 1 ? `<label class="bq-model-picker" for="bq-run-select">历史运行<select id="bq-run-select">${models.map((item, index) => `<option value="${index}"${index === state.model ? ' selected' : ''}>${esc(item.model)} · ${esc(item.run_id)}</option>`).join('')}</select></label>` : '';
     html += `<p class="bq-analysis-eyebrow">${esc(mismatch ? '模型登记待核对' : model.model || '模型未登记')} · ${model.status === 'technical_missing' ? '技术缺失' : '历史作答'}</p>`;
     if (mismatch) html += `<p class="bq-proof-note">记录模型：${esc(model.model)}；运行配置：${esc(configModel)}。</p>`;
+    if (reference.annotations?.question_revisions?.length) html += '<p class="bq-proof-note">本题问法已更新。下面是修改前的历史作答与判分，当前问法尚未重新实测。</p>';
     html += `<p class="bq-proof-note bq-run-id">${esc(model.run_id)}</p><p class="bq-source-links"><a href="#/result/${encodeURIComponent(id)}?result=${encodeURIComponent(model.result_id)}">展开单题结果与实验说明</a></p>`;
     const scores = model.scores || {};
     const names = { A: '答案', L: '证明', C: '完整要求' };

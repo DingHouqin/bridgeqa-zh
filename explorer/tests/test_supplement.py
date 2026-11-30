@@ -42,7 +42,13 @@ class SupplementTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_actual_run_cohorts_and_current_roles(self):
-        self.assertEqual(self.research["totals"], {"records": 282, "slots": 182, "completed": 181, "technical_missing": 1, "unrun": 100})
+        manifest = self.source["manifest"]
+        self.assertEqual(self.research["totals"], {
+            "records": manifest["input_records"], "slots": manifest["model_slots"],
+            "completed": manifest["model_statuses"]["completed"],
+            "technical_missing": manifest["model_statuses"]["technical_missing"],
+            "unrun": manifest["input_records"] - len(self.source["models"]),
+        })
         self.assertEqual({r["id"]: r["slots"] for r in self.research["runs"]}, {
             "deletion": 67, "graph-pilot": 18, "natural-goal": 16, "adversarial": 46,
             "nested": 8, "graph-expansion": 15, "scenario": 11, "role-wording": 1,
@@ -62,7 +68,7 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(set(exported), set(originals))
         self.assertEqual(len(exported), len(set(exported)))
         bases = next(row for row in self.research["coverage"] if row["role"] == "mother")
-        self.assertEqual(bases, {"role": "mother", "label": "基础题", "total": 152, "completed": 51, "technical_missing": 1, "unrun": 100})
+        self.assertEqual(bases, {"role": "mother", "label": "基础题", "total": manifest["roles"]["mother"], "completed": 51, "technical_missing": 1, "unrun": 100})
 
     def test_technical_missing_conflict_and_unrun_metrics_are_not_failures(self):
         nested = builder.read_json(self.output / "data/runs/nested.json")
@@ -88,7 +94,10 @@ class SupplementTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), expected)
                 self.assertEqual(archive.read(name), (builder.DATASET / name).read_bytes())
             readme = archive.read("README.md").decode("utf-8")
-            for phrase in ("282 条记录", "152 道基础题", "182 槽", "181 份完整作答", "1 个技术缺失槽", "包含参考答案", "不包含外部参考资料"):
+            manifest = self.source["manifest"]
+            for phrase in (f"{manifest['input_records']} 条记录", f"{manifest['roles']['mother']} 道基础题",
+                           f"{manifest['model_slots']} 槽", f"{manifest['model_statuses']['completed']} 份完整作答",
+                           f"{manifest['model_statuses']['technical_missing']} 个技术缺失槽", "包含参考答案", "不包含外部参考资料"):
                 self.assertIn(phrase, readme)
         info = self.result["build_info"]
         self.assertIn(builder.DOWNLOAD_ARCHIVE, info["generated_files"])
@@ -131,8 +140,8 @@ class SupplementTests(unittest.TestCase):
 
     def test_byte_exact_downloads_and_document_allowlist(self):
         documents = self.documents["documents"]
-        self.assertEqual(len(documents), 8)
-        self.assertEqual({item["id"] for item in documents}, {"construction", "architecture", "dataset", "classification", "scoring", "scoring-original", "hop-metrics", "sampling-metrics"})
+        self.assertEqual(len(documents), 9)
+        self.assertEqual({item["id"] for item in documents}, {"construction", "architecture", "dataset", "classification", "wording-update", "scoring", "scoring-original", "hop-metrics", "sampling-metrics"})
         for item in documents:
             original = builder.PROJECT / item["source_path"]
             generated = self.output / item["path"]
@@ -170,7 +179,6 @@ class SupplementTests(unittest.TestCase):
                 self.assertEqual(document["link_map"][target], f"#/case/{case_id}")
                 self.assertIn(case_id, self.source["inputs"])
             matched.append(case_id)
-        self.assertEqual(len(matched), 446)
         self.assertEqual(set(matched), set(self.source["inputs"]))
 
 

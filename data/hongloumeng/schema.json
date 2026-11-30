@@ -405,7 +405,8 @@
                     "missing_identity",
                     "converse",
                     "converse_noise",
-                    "step"
+                    "step",
+                    "endpoint_only"
                   ]
                 },
                 "parent_relation": {

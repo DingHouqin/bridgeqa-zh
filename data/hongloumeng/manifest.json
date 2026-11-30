@@ -1,10 +1,10 @@
 {
   "schema_version": "hongloumeng-unified-1",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-30",
   "scope": "hongloumeng_project_dataset",
-  "input_records": 282,
-  "materials": 2540,
-  "reference_records": 282,
+  "input_records": 377,
+  "materials": 2814,
+  "reference_records": 377,
   "model_slots": 182,
   "model_statuses": {
     "completed": 181,
@@ -18,46 +18,47 @@
     "natural_goal_v21": 16,
     "adversarial_axes_v23": 46,
     "nested_relations_v24": 8,
-    "scenario_expansion_v12": 12
+    "scenario_expansion_v12": 12,
+    "hongloumeng_endpoint_20261130": 95
   },
   "roles": {
     "mother": 152,
-    "variant": 93,
+    "variant": 188,
     "diagnostic": 13,
     "independent_step": 24
   },
   "answer_statuses": {
-    "not_registered": 100,
-    "answerable": 152,
+    "not_registered": 181,
+    "answerable": 166,
     "insufficient": 30
   },
-  "exact_input_contracts": 282,
-  "input_text_and_contract_preserved": true,
+  "exact_input_contracts": 377,
+  "input_text_and_contract_preserved": false,
   "new_model_calls": 0,
   "independent_mother_count": null,
   "formal_heldout_release": false,
   "historical_results_retested_under_unified_format": false,
   "files": {
-    "inputs.jsonl": "009436187d2b4814d56cf2587ab3d87af483fe04a1efb88ddd66cfa27efdf3d7",
-    "references.jsonl": "bcdd7fd0957df614db714c938c6960e2a1d40349462036060824b01047e9f365",
+    "inputs.jsonl": "2a16ced5d933444f7fe689ae4dc25264335492bd32ea1254c3e58557832eba5d",
+    "references.jsonl": "f367fb322fb0a3f72642861c4f6692d935e65df0bf59759abd42b690029146a8",
     "model-results.jsonl": "13ce12dc74767de0a53cc4607f7a4f0deace094ee08ac1bc0c8c856d97af50f3",
-    "aliases.json": "160ed701a86d63682f68c26ef8cfa98ef5e55e4f9ef0185f1877f9b827d85243",
+    "aliases.json": "576f30122c52ce031393f0985a730203fed0eaf212da247f48245555c979775e",
     "directions.json": "fc50f44dd43aa4c3a53a2e61b25ca76fe0753ecac3dbcc1e155cdcf9abbe9137",
-    "taxonomy.json": "73f3ca7226262962b23e749b6880db3f8fe0d347369eef40c3b5a97bbc565343",
-    "schema.json": "2c88dcbf7e681617d0e97710e4915229de2955d5db35cab59b3694337e49e347"
+    "taxonomy.json": "e1b843263f62bad8dbb6640ec59de50bdf1333ef8418b148c8a70238923e33b1",
+    "schema.json": "702824378b359ade1038f5208cc519661a34ace75d51a6ab07b58732e2fbd358"
   },
   "direction_counts": {
-    "D01": 17,
-    "D02": 25,
-    "D03": 14,
-    "D04": 10,
-    "D05": 17,
-    "D06": 14,
-    "D07": 10,
-    "D08": 12,
-    "D09": 15,
-    "D10": 12,
-    "D11": 136
+    "D01": 28,
+    "D02": 36,
+    "D03": 25,
+    "D04": 19,
+    "D05": 22,
+    "D06": 18,
+    "D07": 17,
+    "D08": 23,
+    "D09": 30,
+    "D10": 21,
+    "D11": 138
   },
   "base_direction_counts": {
     "D01": 14,
@@ -91,7 +92,14 @@
       "converse": 1,
       "converse_noise": 1,
       "step": 24,
-      "missing_identity": 1
+      "missing_identity": 1,
+      "endpoint_only": 95
     }
+  },
+  "wording_update": {
+    "date": "2026-11-30",
+    "existing_inputs_revised": 83,
+    "new_endpoint_variants": 95,
+    "historical_model_records_preserved": true
   }
 }

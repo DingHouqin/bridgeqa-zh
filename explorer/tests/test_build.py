@@ -39,13 +39,14 @@ class BuildTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_counts_match_current_unique_dataset(self):
-        self.assertEqual(len(self.records), 282)
+        manifest = self.source["manifest"]
+        self.assertEqual(len(self.records), manifest["input_records"])
         self.assertEqual(Counter(r["role"] for r in self.records.values()),
-                         {"mother": 152, "variant": 93, "diagnostic": 13, "independent_step": 24})
-        self.assertEqual(len(self.catalog["taxonomy"]["groups"]), 138)
-        self.assertEqual(sum(r["material_count"] for r in self.records.values()), 2540)
-        self.assertEqual(sum(d["base_count"] for d in self.catalog["directions"]), 152)
-        self.assertEqual(sum(d["record_count"] for d in self.catalog["directions"]), 282)
+                         manifest["roles"])
+        self.assertEqual(len(self.catalog["taxonomy"]["groups"]), manifest["organization"]["question_groups"])
+        self.assertEqual(sum(r["material_count"] for r in self.records.values()), manifest["materials"])
+        self.assertEqual(sum(d["base_count"] for d in self.catalog["directions"]), manifest["roles"]["mother"])
+        self.assertEqual(sum(d["record_count"] for d in self.catalog["directions"]), manifest["input_records"])
 
     def test_reference_and_clean_input_are_preserved_and_separate(self):
         for case_id, original in self.source["inputs"].items():
@@ -61,13 +62,16 @@ class BuildTests(unittest.TestCase):
         self.assertIsNone(short["reference"]["answer_status"])
 
     def test_run_status_keeps_technical_missing_distinct(self):
+        manifest = self.source["manifest"]
         self.assertEqual(Counter(r["run_status"] for r in self.records.values()),
-                         {"completed": 181, "technical_missing": 1, "unrun": 100})
+                         {"completed": manifest["model_statuses"]["completed"],
+                          "technical_missing": manifest["model_statuses"]["technical_missing"],
+                          "unrun": manifest["input_records"] - len(self.source["models"])})
         missing = self.records["q-b661af922134036d"]
         self.assertEqual(missing["run_status"], "technical_missing")
         self.assertEqual(missing["completed_run_count"], 0)
         self.assertEqual(missing["run_count"], 1)
-        self.assertEqual(sum(r["run_count"] for r in self.records.values()), 182)
+        self.assertEqual(sum(r["run_count"] for r in self.records.values()), manifest["model_slots"])
 
     def test_direct_condition_relationships_are_not_flattened(self):
         base = self.records["q-83de9c2a1fc7"]

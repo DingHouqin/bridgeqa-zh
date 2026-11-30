@@ -27,7 +27,8 @@
     "missing_identity": "缺少身份线索检查",
     "converse": "条件逆推检查",
     "converse_noise": "加入噪声的条件逆推检查",
-    "step": "拆分步骤题"
+    "step": "拆分步骤题",
+    "endpoint_only": "只问最终目标"
   },
   "groups": [
     {

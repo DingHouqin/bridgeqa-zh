@@ -1,6 +1,6 @@
 # 网页规划的数据依据
 
-2026-11-29核对当前文件。本文件是[整体审核稿](structure-proposal.md)的事实与字段补充，不另设导航。本轮未修改题库、重跑迁移、重新构题或调用模型。当前清单及分类目录的整理日期为2026-11-27，不能把本稿日期当作逐题事实复审日期。
+2026-11-30核对当前文件。本文件是[整体结构](structure-proposal.md)的事实与字段补充，不另设导航。当前题库新增95条“只问最终目标”出法，83条已有输入调整亲属称谓或作答要求；没有调用模型或改写历史原答。统计依据同日的[当前清单](../data/hongloumeng/manifest.json)，不能把编辑日期当作全部题目的原著事实或多跳有效性复审日期。
 
 ## 1. 唯一数据来源
 
@@ -11,7 +11,7 @@
 | [历史实测](../data/hongloumeng/model-results.jsonl) | 真实历史输入、完整原答、既有分数、运行和技术缺失 |
 | [清单](../data/hongloumeng/manifest.json) | 数量、角色、标签分布、文件哈希与实验边界 |
 | [分类目录](../data/hongloumeng/classification.md) | 人话解释、题组原因、基础题与附属记录入口 |
-| [分类字典](../data/hongloumeng/taxonomy.json) | 10类任务、15种出题方式、138个题组 |
+| [分类字典](../data/hongloumeng/taxonomy.json) | 10类任务、16种出题方式、138个题组 |
 | [内容方向](../data/hongloumeng/directions.json) | 11个主内容方向及名称 |
 | [格式合同](../data/hongloumeng/schema.json) | 输入、参考、历史实测的字段约束 |
 | [别名映射](../data/hongloumeng/aliases.json) | 原题号定位当前记录，不恢复旧题库 |
@@ -23,23 +23,23 @@
 
 | 口径 | 核对结果 | 设计含义 |
 | --- | --- | --- |
-| 输入与参考 | 各282条，case_id覆盖相同 | 全部可定位；不能称282道独立题 |
-| 角色 | 基础题152、其他出法93、检查题13、拆分小题24 | 默认152基础题，附属130条按直接关联组织 |
+| 输入与参考 | 各377条，case_id覆盖相同 | 全部可定位；不能称377道独立题 |
+| 角色 | 基础题152、其他出法188、检查题13、拆分小题24 | 默认152基础题，附属225条按直接关联组织 |
 | 题组 | 138＝127个单题组＋8个双题组＋3个三题组 | 合计152基础题；组数不是统计独立样本数 |
-| 当前关联 | 130条非基础记录均有直接关联、可追到基础题，无循环 | 不保留旧稿中的未关联分支或缺关联计数 |
+| 当前关联 | 225条非基础记录均有直接关联、可追到基础题，无循环 | 不保留旧稿中的未关联分支或缺关联计数 |
 | 拆分小题 | 24条，全部来自同一道基础题，分属8个实际材料条件 | 每个条件各3条；不能把它们挂成基础题的同一套步骤 |
-| 主内容 | 11方向覆盖282条；基础题与全部记录的分布见主稿 | 没有现存“未登记方向”分区 |
-| 辅助内容 | 51条记录有辅助标签 | 可以交叉检索，不加到主方向计数 |
-| 答案性质 | answerable 152、insufficient 30、null 100 | 这是另一维度，恰好也是152不代表等于基础题集合；null不表示不可答 |
-| 材料 | 2540次出现，单条0至129份，中位数3份 | 不等于独立来源片段、跳数或难度 |
-| 字符量 | 单条材料合计中位数480.5，最大32000；32条至少10份材料，16条至少1万字符，8条至少2万字符 | 按原文字符串长度计算，供阅读量提示 |
+| 主内容 | 11方向覆盖377条；基础题与全部记录的分布见[主稿](structure-proposal.md#内容方向及准确数量) | 没有现存“未登记方向”分区 |
+| 辅助内容 | 73条记录有辅助标签 | 可以交叉检索，不加到主方向计数 |
+| 答案性质 | answerable 166、insufficient 30、null 181 | 与当前角色是不同维度；null不表示不可答 |
+| 材料 | 2814次出现，单条0至129份，中位数3份 | 不等于独立来源片段、跳数或难度 |
+| 字符量 | 单条材料合计中位数328，最大32000；33条至少10份材料，16条至少1万字符，8条至少2万字符 | 按原文字符串长度计算，供阅读量提示 |
 | 无材料 | 10条 | 对应有意设置的不给材料检查，不当作加载失败 |
-| 参考依据 | 239条有proof，115条有proof_witnesses，53条有proof_graph | 三者重叠，不能相加计题；不能将proof空等同于无依据 |
-| 来源字段 | 2540份均有original、modern、chapter及已存字符范围；6份unit_id为空 | 不为缺少段号的来源补造定位；字段存在不等于内容已复审 |
-| 审核记录 | 282条有review | 身份与范围不同，不能统一标为人工审核通过 |
-| 历史运行 | 182个槽对应182个不同case_id；181完整、1技术缺失；100未运行 | 所有unified_format_retested为false |
+| 参考依据 | 334条有proof，115条有proof_witnesses，53条有proof_graph | 三者重叠，不能相加计题；不能将proof空等同于无依据 |
+| 来源字段 | 2814份均有original、modern、chapter及已存字符范围；9份unit_id为空 | 不为缺少段号的来源补造定位；字段存在不等于内容已复审 |
+| 审核记录 | 377条有review；新95条待独立复核 | 身份与范围不同，不能统一标为人工审核通过 |
+| 历史运行 | 182个槽对应182个不同case_id；181完整、1技术缺失；195未运行 | 所有unified_format_retested为false，新95条均未运行 |
 | 基础题运行覆盖 | 51完整、1技术缺失、100未运行 | 不能把93份其他出法的原答归到基础题自身 |
-| 原件大小 | 输入约1.99MB、参考21.44MB、实测18.24MB，十进制 | 后续页面按用途加载，不将全部研究原件塞入首页 |
+| 原件大小 | 输入约2.10MB、参考22.19MB、实测18.24MB，十进制 | 页面按用途加载，不将全部研究原件塞入首页 |
 
 当前数据不含已删除的16条人为改名记录和3条王氏歧义相关记录；现行页面不提供这些记录的题面、对照或结果入口。本轮未扩大删除范围，原著真实人物间的相关查询继续保留。
 
@@ -47,7 +47,7 @@
 
 ### 清洁输入与参考
 
-输入固定为case_id、instruction、question、materials、answer_policy、output_contract六字段。材料为id与text，按原顺序保留。当前instruction有212条为null，answer_policy有137条为null，output_contract有182条为null；不自动从参考或其他出法补写。
+输入固定为case_id、instruction、question、materials、answer_policy、output_contract六字段。材料为id与text，按原顺序保留。当前instruction有307条为null，answer_policy有137条为null，output_contract有277条为null；不自动从参考或其他出法补写。新出法不继承原多问题的多目标输出合同。
 
 参考的answer是数组，须同时读取answer_order_matters及annotations里的已存答案合同。证明依次读取proof、proof_witnesses、proof_graph、proof_requirements，展示各自真实含义。原文按当前case_id和材料id关联，不能补回删掉的可用证据。
 
@@ -68,6 +68,8 @@
 | annotations.organization.operation | 当前出题方式，使用operations中文字典 |
 | annotations.organization.parent_relation | none、variant_of、diagnoses、step_of，对应无附属关系、其他出法、检查、拆分步骤 |
 | annotations.organization.basis | 分类依据和审核边界 |
+| annotations.question_revisions | 已有题面或answer_policy修改前的字段及前后输入哈希；用于核对历史作答实际绑定 |
+| annotations.endpoint_variant | 最终目标出法的来源题、构造依据、材料不变及未实测状态 |
 | family.condition、perturbation、edit_log | 实际条件与改变说明；用于区分同一种操作的多份记录 |
 | family.annotations.hop_index、given_correct_upstream | 现存步骤序号、题目给出的前一步结果，不能误称模型上一题答对 |
 
@@ -96,8 +98,11 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 | converse | 条件逆推检查 | 1 |
 | converse_noise | 加入噪声的条件逆推检查 | 1 |
 | step | 拆分步骤题 | 24 |
+| endpoint_only | 只问最终目标 | 95 |
 
 操作字典是标签，不是参考答案或已验证攻击效果。不能因为登记为“删除关键支持”就宣称所有题已完成必要性验证。
+
+endpoint_only保留来源题的实际材料，删除显式中间子问，只提交一个最终目标。串联问题可用于比较有无中间提问时的表现；并列多问收束只说明减少回答目标，不自动证明必须多跳。新出法使用相应答案和证明，不继承原题的审核通过状态或历史评分。
 
 ## 4. 实际关联例子
 
@@ -105,7 +110,7 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 
 | 记录 | 身份或条件 | 直接关联 |
 | --- | --- | --- |
-| HLM-V2-01-00 | 基础题：贾珍的父亲的父亲 | 无 |
+| HLM-V2-01-00 | 基础题：贾珍的爷爷 | 无 |
 | q-83de9c2a1fc7 | 基础题：贾蓉的太爷爷 | 无 |
 | q-0347e62ecce5 | 基础题：贾代化是谁的太爷爷 | 无 |
 | q-39c5ae496f2f | 调整回答要求；baseline；1份661字符材料 | q-83de9c2a1fc7 |
@@ -127,6 +132,7 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 其他可用例子：
 
 - Q0ac46acceb3a：4份短材料，参考“迎春、算盘”，3条proof；未运行，answer_status未登记。
+- q-end-1f11e2efa456：由上题派生，只问这位小姐认可的谜底，参考“算盘”；仍用原4份材料，未运行、待独立复核，不要求先提交姓名。
 - HLM-V2-01-no-material：材料为空、参考不足，直接关联HLM-V2-01-00；不应显示文件丢失。
 - Q1182b030a94341：直接关联Q8b97bb7fa8ca31，删除直接提示；proof为空但有已存证明见证与要求，原文不可补证。
 - Qb0c4ca45e9cf34、q-7e434773f6da：仍在库的基础题，可用于展示人物混淆和错误拒答的历史判例。
@@ -152,6 +158,7 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 
 - original_input是实际历史输入；original_response是未经修复的原答；scores是当前展示的既有批准分数。evidence里的旧判词不可覆盖它。
 - 所有unified_format_retested均为false；统一格式没有重新测试或重新判分。
+- 亲属称谓或作答要求调整时，参考的question_revisions登记前后哈希；模型槽继续保留原unified_input_sha256、实际历史输入、原答和评分，不把旧分数重新绑定到新措辞。195条未运行包含95条本轮新增出法。
 - 当前每条记录最多关联一个在库运行槽，后续页面仍按实际关联读取，不能用“每题只能有一次运行”固化数据模型。
 - 历史协议及配置位于evidence.protocol、score_protocol、configuration、planned_configuration等不同位置；依据现有结构适配，不假设所有记录同一合同。
 - Q004的L/C=U属于语义未决，已有完整原答；不能当技术缺失。
@@ -160,11 +167,13 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 - 关系证据扩展组有15份完整原答，但存在一次输入的5次SDK传输重试；保留固定开发样本及协议偏离说明，不宣称零重试正式评测。
 - 8组的任务、合同、角色和分母不同。总览仅合计作答覆盖，不建立跨协议总分。
 
-## 6. 外部参考覆盖
+## 6. 项目保留的外部参考
 
 来源为[外部参考目录](../data/reference-benchmarks/README.md)、[70题合辑](../data/reference-benchmarks/NowMHBench/NowMHBench_试题预览_70.json)和[HotpotQA中文100题](../data/reference-benchmarks/NowMHBench/HotpotQA_hotpotqa_zh_sample_100.json)。
 
-| 资料 | 样例 | 页面可提供的内容及缺失 |
+以下只说明项目中保留的参考文件，不是网页展示范围。这些资料不生成题例页面，不计入项目题量，也不进入题库 ZIP。
+
+| 资料 | 源参考记录 | 项目文件中的内容及缺失 |
 | --- | ---: | --- |
 | MuSiQue | 10 | 问答、官方子问题；中文预览无上下文 |
 | 2WikiMultiHopQA | 10 | 问答、官方类型；中文预览无材料 |
@@ -175,12 +184,12 @@ annotations.organization_change.previous_family只用于整理溯源；family.an
 | BeerQA | 10 | 公开问题预览，无答案及逐题跳数，不能全部称为多跳 |
 | HotpotQA | 100 | 完整中文材料、答案、支持句、英文原样例和项目新增解说 |
 
-70题合辑仅CLUTRR的10题包含中文故事；其他空材料按实际原因解释。170条是阅读样例记录，不计入282条项目记录，也不是代表性随机样本。
+70题合辑仅CLUTRR的10题包含中文故事；其他空材料按实际原因解释。170条是项目内参考预览记录，不计入377条项目记录，也不是代表性随机样本。
 
 HotpotQA有992份材料、4118句；材料编号从1起、支持句索引从0起。本项目新增解说不是官方解说，翻译调用不属于解题实测，不能称全部句子已独立逐句语义审校。选样及处理依据见[70题说明](../docs/NowMHBench/NowMHBench_README.md)与[HotpotQA说明](../docs/NowMHBench/HotpotQA_README.md)。
 
 ## 7. 本轮核对与实现边界
 
-本轮核对了记录、角色、标签、题组、直接关联、材料量、参考字段和运行状态；用于审核稿中的例题均来自现行输入及参考。分类整理不等于事实、多跳必要性或正式测试集资格审核。
+本轮随题面编辑核对了记录、角色、标签、题组、直接关联、材料量、参考字段和运行状态；例题均来自现行输入及参考。新增95条出法的材料沿用来源题，答案收束到最终目标；现有亲属问法使用直接称谓，原著材料和历史模型原答仍保留真实内容。编辑整理及程序校验不等于全部事实、多跳必要性或正式测试集资格审核。
 
-本轮只更新本目录四份Markdown，不新增网页代码或数据副本，不更改当前题面、材料、答案和历史作答。后续实现以用户审核后的[整体方案](structure-proposal.md)为准。
+当前更新沿用已确认的[页面结构](structure-proposal.md)，不增加页面或层级。本批题库发布由[现有工作流](https://github.com/DingHouqin/bridgeqa-zh/actions/workflows/pages.yml)执行，实际状态以工作流为准。

@@ -51,6 +51,7 @@ DOCUMENTS = [
     ("architecture", "构题路线与信息边界", "QA_Generator/architecture.md"),
     ("dataset", "唯一题库与字段说明", "data/hongloumeng/README.md"),
     ("classification", "题目分类与关联目录", "data/hongloumeng/classification.md"),
+    ("wording-update", "2026-11-30 问法更新与逐题对照", "data/hongloumeng/wording-update-20261130.md"),
     ("scoring", "评分协议选择指南", "evaluation/SCORING_GUIDE.md"),
     ("scoring-original", "A / L / C 完整说明与历史判例", "evaluation/SCORING_GUIDE_v15.md"),
     ("hop-metrics", "项目逐跳指标", "evaluation/hop_metrics_v22/README.md"),

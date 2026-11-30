@@ -21,6 +21,27 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def historical_input_bindings(row, reference):
+    """Validate wording revisions before accepting an older run binding.
+
+    The historical run hash and actual request are never rewritten to make an
+    old score look like a test of the current wording.
+    """
+    current = dict(row)
+    accepted = {digest(current)}
+    for revision in reversed(reference['annotations'].get('question_revisions', [])):
+        require(revision['input_sha256'] == digest(current), 'Broken question revision target')
+        fields = revision['previous_fields']
+        require(bool(fields) and set(fields).issubset({'question', 'answer_policy'}), 'Invalid wording revision fields')
+        require('question' not in fields or isinstance(fields['question'], str), 'Invalid previous question')
+        require('answer_policy' not in fields or fields['answer_policy'] is None or isinstance(fields['answer_policy'], str),
+                'Invalid previous answer policy')
+        current.update(fields)
+        require(revision['previous_input_sha256'] == digest(current), 'Broken previous input binding')
+        accepted.add(digest(current))
+    return accepted
+
+
 def validate_rows(inputs, references, models, schema):
     for kind, rows in [('input', inputs), ('reference', references), ('model_result', models)]:
         validator = jsonschema.Draft202012Validator(schema['$defs'][kind])
@@ -41,6 +62,7 @@ def validate_rows(inputs, references, models, schema):
         require(len(set(material_ids)) == len(material_ids), f'Duplicate material: {cid}')
         require(ref['question'] == row['question'], f'Question mismatch: {cid}')
         require(ref['input_sha256'] == digest(row), f'Input binding mismatch: {cid}')
+        historical_input_bindings(row, ref)
         require([{'id':m['id'], 'text':m['modern']} for m in ref['materials']] == row['materials'],
                 f'Material/source projection mismatch: {cid}')
         for step in ref['proof']:
@@ -56,7 +78,8 @@ def validate_rows(inputs, references, models, schema):
     require(Counter(referenced_results) == Counter(results.keys()), 'Orphan or multiply bound model result')
     for m in models:
         require(m['case_id'] in inputs_by_id, 'Model case not found')
-        require(m['unified_input_sha256'] == digest(inputs_by_id[m['case_id']]), 'Model input binding mismatch')
+        require(m['unified_input_sha256'] in historical_input_bindings(inputs_by_id[m['case_id']], refs[m['case_id']]),
+                'Model input binding mismatch')
         if m['status'] == 'completed':
             require(isinstance(m['original_input'], dict), 'Completed answer missing original input')
             require(isinstance(m['original_response'], str) and m['original_response'].strip(),
@@ -88,7 +111,7 @@ def validate_organization(references, directions, taxonomy):
     role_operations = {
         'mother': {'base'},
         'variant': {'targeted_noise', 'unrelated_noise', 'context', 'noise_layout',
-                    'delete_support', 'delete_irrelevant', 'delete_hint', 'wording', 'restatement'},
+                    'delete_support', 'delete_irrelevant', 'delete_hint', 'wording', 'restatement', 'endpoint_only'},
         'diagnostic': {'no_material', 'missing_identity', 'converse', 'converse_noise'},
         'independent_step': {'step'},
     }
