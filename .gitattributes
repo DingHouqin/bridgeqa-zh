@@ -2,5 +2,7 @@
 * text=auto eol=lf
 *.docx binary
 *.pdf binary
-# Preserve archived research originals byte-for-byte for their SHA-256 manifest.
-docs/references/research/** -text
+
+# Keep dataset and run records byte-identical.
+data/** -text
+runs/** -text

@@ -1,0 +1,103 @@
+
+/* Filters, score tables and drill-down views share the ink and paper palette. */
+.choice.disabled{color:var(--muted);opacity:.56}
+.choice.disabled:hover{background:none}
+.chips{margin:-.75rem 0 1.15rem;font-size:.92rem;color:var(--sage)}
+.line .id small,.records td:first-child small{display:block;color:var(--muted);font: .79rem var(--sans);margin-top:.12rem}
+.records td{padding-block:.83rem}
+.records td:first-child a{color:var(--sage)}
+.controls{display:flex;flex-wrap:wrap;gap:1.15rem;padding:1.35rem 0 .95rem;align-items:flex-end}
+.controls>div{flex:1 1 auto}
+.controls small,.subcode{display:block;font-size:.8rem}
+.controls .select{display:flex;border-bottom:1px solid #adb5aa;line-height:1.42}
+.controls select{width:100%;font-size:.98rem;cursor:pointer}
+.controls .jump{padding-bottom:.6rem}
+.overall .chosen{background:var(--mint)}
+.overall tr.chosen td:first-child a{color:var(--sage)}
+.contextline{font-size:.92rem;color:var(--muted);margin:0 0 1.1rem;flex-wrap:wrap}
+.contextline p{color:var(--muted)}
+.contextline strong{color:var(--sage)}
+.filters{flex-wrap:wrap;gap:.9rem}
+.filters .search{flex:1;min-width:16rem}
+.filters .tabs{gap:1.28rem;overflow-x:auto}
+.matrix{border-top:1px solid #adb5aa;font-size:.97rem}
+.matrix thead th{background:#f1f1e9;font-size:.9rem;padding:.6rem .7rem;color:var(--text)}
+.matrix thead th[colspan]{font-weight:600}
+.matrix th:first-child,.matrix td:first-child,.overall td:first-child,.overall th:first-child{padding-left:.75rem}
+.matrix tr:hover{background:rgba(49,94,80,.04)}
+.matrix td{padding:.66rem .65rem}
+.matrix td:first-child{font-weight:500;white-space:normal;min-width:8rem}
+.matrix td:first-child a{font-weight:500;font-size:1rem}
+.matrix .fraction,.overall .fraction{min-width:6.25rem;margin:-.45rem;padding:.42rem .75rem}
+.matrix .fraction strong{font-size:1.05rem}
+.matrix .fraction small{font-size:.9rem}
+.fraction:hover,.matrix td:first-child a:hover,.matrix th a:hover,.pair-num:hover{text-decoration:underline;text-underline-offset:.22rem}
+.subcode{font-weight:400;overflow-wrap:anywhere;line-height:1.4;margin-top:.32rem;max-width:25rem}
+.arr{font-size:.8rem;color:var(--sage)}
+.exp .rowtabs{margin:.75rem 0 1.15rem}
+.exp .rowtabs .tabs{font-size:1rem}
+.exp .line.head{margin-top:1.15rem}
+.exp aside>.choice{margin:.5rem -.5rem 1rem}
+.exp aside>.choice span:first-child{color:var(--sage)}
+.analysis-model,.sectionline{flex-wrap:wrap;gap:.45rem;margin:.85rem 0}
+.analysis-model .select{font-weight:600;color:var(--sage)}
+.analysis-model .tabs,.sectionline .tabs{gap:1.5rem;color:var(--muted);font-size:.96rem}
+.analysis-model .tabs a,.sectionline .tabs a{padding:.6rem 0}
+.sectionline{margin-top:1.45rem}
+.sectionline h3{font:1.32rem var(--serif)}
+.pair-info{padding:.6rem .9rem;border-left:3px solid var(--sage);background:var(--mint);color:var(--text);font-size:.97rem}
+.transition td{font-size:.94rem}
+.transition td:first-child{max-width:16rem}
+.pair-num{display:inline-block;color:var(--sage);font-weight:600;min-width:2rem;padding:.27rem .6rem;margin:-.22rem .1rem;border-bottom:1px solid #b9ccc1}
+.pair-num.selected{background:var(--sage);color:white}
+.pair-row{display:grid;grid-template-columns:4.4rem minmax(0,1fr) auto 1rem;gap:.85rem;align-items:center;min-height:3.35rem;border-bottom:1px solid var(--rule);font-size:.95rem}
+.group-origin{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin-top:1rem;font-size:.95rem;color:var(--muted)}
+.group-origin span:not(.jump span){margin-left:.65rem}
+.group-origin .jump:last-child{margin-left:auto}
+.citation .near{background:#f0f3ec}
+.citation .near mark{background:#c8e6d1;color:#143b23;font-weight:600}
+.citation .warn mark{background:#fac9be;color:#7b3026}
+.diff-gap{font-weight:bold;color:var(--red)}
+.near-actions{font-size:.95rem;flex-wrap:wrap}
+.near-actions .jump{margin:0}
+.tablewrap .matrix tbody td small{overflow-wrap:anywhere}
+.group-origin .jump span{margin-left:0}
+@media(max-width:820px){
+  .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .controls>div:first-child{grid-column:1/-1}
+  .controls .jump{grid-column:2}
+  .matrix th:first-child,.matrix td:first-child{position:sticky;left:0;z-index:1;max-width:8rem;min-width:5.5rem;padding-left:.4rem}
+  .matrix td:first-child{background:var(--paper);box-shadow:1px 0 var(--rule)}
+  .matrix th:first-child{white-space:normal}
+  .matrix tr:nth-child(2) th:first-child{position:static}
+  .count{gap:.6rem}
+  .filters .tabs{width:100%}
+  .pair-row{grid-template-columns:3.5rem 1fr 1rem;padding:.6rem 0}
+  .pair-row :nth-child(3){grid-column:2;font-size:.86rem;color:var(--muted)}
+  .pair-row :last-child{grid-area:1 / 3}
+  .pair-row .snippet{white-space:normal}
+  .exp aside>.choice{width:100%}
+  .sectionline h3{font-size:1.2rem}
+  .exp .line.head{margin-top:.9rem}
+  .analysis-model .select select{max-width:84vw}
+  .controls .select,.controls>div{min-width:0}
+  .controls select{max-width:100%;text-overflow:ellipsis}
+  .overall thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .overall,.overall tbody{display:block}
+  .overall tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.65rem .2rem;row-gap:.35rem}
+  .overall td{padding:.1rem;font-size:.9rem}
+  .overall td:first-child{padding-left:.25rem;grid-column:1/3;white-space:normal}
+  .overall td:nth-child(2){color:var(--muted);text-align:right;font-size:.8rem;white-space:normal}
+  .overall td:nth-child(n+3)::before{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
+  .overall td:nth-child(3)::before{content:"送测 / 已判"}
+  .overall td:nth-child(4)::before{content:"内容准确率"}
+  .overall td:nth-child(5)::before{content:"严格通过率"}
+  .overall .fraction,.matrix .fraction{min-width:0;padding:.2rem;margin:-.2rem}
+  .overall .fraction strong,.matrix .fraction strong{font-size:.98rem}
+  .overall .fraction small,.matrix .fraction small{font-size:.87rem}
+  .matrix thead th,.matrix td{padding:.64rem .32rem;font-size:.87rem}
+  .matrix td:first-child a{font-size:.9rem}
+  .overall td:first-child a{font-size:.96rem}
+  .line.head span:first-child{font-size:.79rem}
+  .records th:first-child{min-width:6rem}
+}

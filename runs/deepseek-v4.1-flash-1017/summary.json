@@ -1,0 +1,77 @@
+{
+  "kind": "summary",
+  "run_id": "deepseek-v4.1-flash-1017",
+  "denominator": "decided",
+  "by_area": {
+    "A1": {
+      "total": 16,
+      "decided": 16,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 16,
+      "strict_passed": 16,
+      "accuracy": 1.0,
+      "strict_rate": 1.0
+    },
+    "A2": {
+      "total": 39,
+      "decided": 39,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 38,
+      "strict_passed": 38,
+      "accuracy": 0.9743589743589743,
+      "strict_rate": 0.9743589743589743
+    },
+    "A3": {
+      "total": 42,
+      "decided": 42,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 41,
+      "strict_passed": 40,
+      "accuracy": 0.9761904761904762,
+      "strict_rate": 0.9523809523809523
+    },
+    "A4": {
+      "total": 27,
+      "decided": 27,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 24,
+      "strict_passed": 20,
+      "accuracy": 0.8888888888888888,
+      "strict_rate": 0.7407407407407407
+    },
+    "A5": {
+      "total": 6,
+      "decided": 6,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 6,
+      "strict_passed": 6,
+      "accuracy": 1.0,
+      "strict_rate": 1.0
+    },
+    "A6": {
+      "total": 63,
+      "decided": 63,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 45,
+      "strict_passed": 30,
+      "accuracy": 0.7142857142857143,
+      "strict_rate": 0.47619047619047616
+    }
+  },
+  "overall": {
+    "total": 193,
+    "decided": 193,
+    "truncated": 0,
+    "disputed": 0,
+    "correct": 170,
+    "strict_passed": 150,
+    "accuracy": 0.8808290155440415,
+    "strict_rate": 0.7772020725388601
+  }
+}

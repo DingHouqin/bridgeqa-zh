@@ -1,0 +1,17 @@
+{
+  "kind": "protocol",
+  "instruction": "只用本题给出的材料。不得联网、调用工具或使用作品记忆。按材料当前的写法作答。",
+  "answer_policy": "给出完整结论和简短依据，引用足以核查每个关键对应的连续原文并标材料号。可使用任何充分证明。唯一答案用 answerable。若题意同时指向不同对象或事件且各有不同的有据结论，用 ambiguous，分别说明。若实际事件确定但材料不足以推定结果，用 insufficient，具体说明缺口，保留仍可确定的结论，不要猜唯一答案。同一事实有同等有效而无法并存的记载时才用 conflict。",
+  "output_contract": {
+    "type": "direct_json",
+    "fields": {
+      "case_id": "与输入完全一致",
+      "status": "answerable|insufficient|ambiguous|conflict",
+      "answer": "array[string]",
+      "evidence": "array[{material_id:string,quote:string}]",
+      "brief": "string"
+    },
+    "quote_policy": "每条证据须来自指定材料的一段连续文字。可分多条引用。换行、缩进等排版差异不影响定位。",
+    "no_markdown_fence": true
+  }
+}

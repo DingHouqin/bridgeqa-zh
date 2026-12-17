@@ -1,3 +1,0 @@
-# Applied after the shared overlay: Blind Solver cannot access proof tools.
-- id: bridgeqa-tools
-  disabled: true

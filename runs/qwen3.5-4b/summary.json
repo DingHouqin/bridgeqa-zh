@@ -1,0 +1,77 @@
+{
+  "kind": "summary",
+  "run_id": "qwen3.5-4b",
+  "denominator": "decided",
+  "by_area": {
+    "A1": {
+      "total": 152,
+      "decided": 151,
+      "truncated": 1,
+      "disputed": 0,
+      "correct": 121,
+      "strict_passed": 91,
+      "accuracy": 0.8013245033112583,
+      "strict_rate": 0.6026490066225165
+    },
+    "A2": {
+      "total": 215,
+      "decided": 215,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 194,
+      "strict_passed": 159,
+      "accuracy": 0.9023255813953488,
+      "strict_rate": 0.7395348837209302
+    },
+    "A3": {
+      "total": 456,
+      "decided": 453,
+      "truncated": 3,
+      "disputed": 0,
+      "correct": 319,
+      "strict_passed": 233,
+      "accuracy": 0.7041942604856513,
+      "strict_rate": 0.5143487858719646
+    },
+    "A4": {
+      "total": 243,
+      "decided": 242,
+      "truncated": 1,
+      "disputed": 0,
+      "correct": 101,
+      "strict_passed": 25,
+      "accuracy": 0.41735537190082644,
+      "strict_rate": 0.10330578512396695
+    },
+    "A5": {
+      "total": 72,
+      "decided": 72,
+      "truncated": 0,
+      "disputed": 0,
+      "correct": 57,
+      "strict_passed": 20,
+      "accuracy": 0.7916666666666666,
+      "strict_rate": 0.2777777777777778
+    },
+    "A6": {
+      "total": 378,
+      "decided": 376,
+      "truncated": 2,
+      "disputed": 0,
+      "correct": 45,
+      "strict_passed": 11,
+      "accuracy": 0.1196808510638298,
+      "strict_rate": 0.02925531914893617
+    }
+  },
+  "overall": {
+    "total": 1516,
+    "decided": 1509,
+    "truncated": 7,
+    "disputed": 0,
+    "correct": 837,
+    "strict_passed": 539,
+    "accuracy": 0.5546719681908548,
+    "strict_rate": 0.35719019218025183
+  }
+}
