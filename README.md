@@ -1,5 +1,7 @@
 # BridgeQA-ZH
 
+**在线体验**　[https://dinghouqin.github.io/bridgeqa-zh/](https://dinghouqin.github.io/bridgeqa-zh/)
+
 BridgeQA-ZH 是一套基于《红楼梦》叙事材料的中文问答基准，考察模型能否在给定材料中找到证据、串联关系，并判断证据是否足以支持结论。题目覆盖 **152 道母题、1,516 份独立输入、6 个研究方向**。
 
 [题目](data/questions.jsonl) · [分类字典](data/taxonomy.json) · [统一 Schema](schema.json) · [术语](GLOSSARY.md) · [Qwen3.5-4B 成绩](runs/qwen3.5-4b/summary.json)
